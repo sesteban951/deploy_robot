@@ -5,15 +5,15 @@ policy_path: "crawl_diff_drive.onnx"
 home_pos_duration: 3.0   # [sec] (hardware.py requires >= 3.0)
 
 # gait clock
-motion_period_frames: 130   # T: frames per gait cycle (phase = t/T); 130 @ 50 Hz = 2.6 s
+motion_period_frames: 130   # frames per gait cycle; 130 @ 50 Hz = 2.6 s
 
-default_twist:  [0.18, 0.0, 0.0]     # autonomous pure-forward crawl when no joystick
+default_twist:  [0.18, 0.0, 0.0]     # twist with no joystick
 twist_scale:    [0.264, 0.0, 0.55]   # joystick stick -> [vx, vy(unused), wz]
 twist_clip_lo:  [-0.25, 0.0, -0.55]  # vx forward (+) / reverse (-); wz either sign (turn L/R)
 twist_clip_hi:  [0.264, 0.0, 0.55]
 twist_deadband: [0.10, 0.0, 0.25]    # below the trained min magnitude -> idle stop pose
 
-# PD gains per joint (mjlab training gains, from the policy's joint_stiffness/damping metadata)
+# PD gains per joint (mjlab training gains)
 Kp: [40.179, 99.098, 40.179, 99.098, 28.501, 28.501,
      40.179, 99.098, 40.179, 99.098, 28.501, 28.501,
      40.179, 28.501, 28.501,  # waist

@@ -2,14 +2,14 @@ xml_path: "g1/g1_29dof_mode11_scene.xml"
 policy_path: "crawl_omni.onnx"
 
 # gait clock
-motion_period_frames: 130   # T: frames per gait cycle (phase = t/T); 130 @ 50 Hz = 2.6 s
+motion_period_frames: 130   # frames per gait cycle; 130 @ 50 Hz = 2.6 s
 
-default_twist:  [0.20,  0.0,   0.0]   # twist with no joystick (autonomous forward crawl for viewing)
+default_twist:  [0.20,  0.0,   0.0]   # twist with no joystick
 twist_scale:    [0.30,  0.12,  0.60]  # joystick -> [vx, vy, wz]; full stick -> trained max
-twist_clip_lo:  [-0.25, -0.12, -0.60] # trained TWIST_RANGE (mjlab crawling_omni env_cfgs.py)
+twist_clip_lo:  [-0.25, -0.12, -0.60] # trained twist range
 twist_clip_hi:  [ 0.30,  0.12,  0.60]
 
-# mode selection + shaping (utils/locomotion/crawl_modes.py): partition of the vx axis
+# mode selection on the vx axis
 mode_fwd_vx_min:   0.10   # vx >= this -> forward
 mode_bwd_vx_max:  -0.05   # vx <= this -> backward
 mode_turn_wz_min:  0.25   # else: |wz| > this -> in-place turn, otherwise idle
@@ -21,10 +21,10 @@ crab_max:      0.12            # |vy| cap while translating
 curve_max:     0.12            # |wz| cap while translating
 turn_wz_range: [ 0.28, 0.60]   # in-place |wz|
 
-# interpolate to home position (hardware 'home' state; hardware.py requires >= 3.0)
-home_pos_duration: 5.0   # [sec]
+# interpolate to home position
+home_pos_duration: 5.0   # [sec] (hardware.py requires >= 3.0)
 
-# PD gains per joint (mjlab training gains, from the policy's joint_stiffness/damping metadata)
+# PD gains per joint (mjlab training gains)
 Kp: [40.179, 99.098, 40.179, 99.098, 28.501, 28.501,
      40.179, 99.098, 40.179, 99.098, 28.501, 28.501,
      40.179, 28.501, 28.501,  # waist

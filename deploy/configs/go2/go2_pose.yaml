@@ -27,21 +27,15 @@ gait_period: 0.6
 
 stand_cmd_threshold: 0.1   # set to 0.0 for constant moving feet
 
-# twist range per axis [min, max]: full stick +1 maps to max, -1 to min.
-# vx, vy [m/s], wz [rad/s]. Trained on vx up to 1.5.
+# twist range per axis [min, max]: vx, vy [m/s], wz [rad/s]
 cmd_range: [[-1.0, 1.4],
             [-1.0, 1.0],
             [-1.0, 1.0]]
 
-# body pose joystick controls
-#   hold RB: right stick Y -> pitch (forward = nose down), right stick X -> roll
-#            (right = right side down); yaw is zeroed so the robot counts as standing
-#   D-pad up / down: raise / lower the height (held, also while walking)
-#   Y: reset the height to nominal
+# body pose joystick: hold RB + right stick -> pitch / roll; D-pad up / down -> height; Y resets height
 height_rate: 0.15        # [m/s] height ramp while the D-pad is held
 
-# body pose rules: MUST match the Go2-Velocity-Pose-Custom training config
-# (mjlab velocity_custom/config/go2_custom/env_cfgs.py, BodyPoseCommandCfg)
+# body pose rules: must match the Go2-Velocity-Pose-Custom training config
 body_pose:
   nominal_height: 0.295
   height_range: [0.15, 0.37]

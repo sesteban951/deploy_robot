@@ -7,37 +7,24 @@ policy_path: "2026-09-28_14-02-01_walk-lstm-v0.onnx"   # DEMO READY
 # policy_path: "2026-09-29_21-52-06_walk_lstm_backpack_v1.onnx"
 # policy_path: "2026-11-17_15-46-00_walk-lstm-v1.onnx"
 
-home_pos_duration: 3.0   # [sec] ramp into the 'home' pose; hardware.py requires >= 3.0
+# interpolate to home position
+home_pos_duration: 3.0   # [sec] (hardware.py requires >= 3.0)
 
-# T: frames per gait cycle (phase = t/T); 70 @ 50 Hz = 1.4 s, the walk stride (the same period as
-# the diff-drive walk; the jog's is 43). The clock free-runs, but the (sin, cos) obs is blanked on
-# zero twist -- keep in sync with mjlab mdp/observations.py.
-motion_period_frames: 70
+# gait clock
+motion_period_frames: 70   # frames per gait cycle; 70 @ 50 Hz = 1.4 s
 
 default_twist: [0.75, 0.0, 0.0]   # twist with no joystick (sim only; hardware stands)
 
-# joystick -> twist (utils/locomotion/jog_modes.py: the jog's shaper, imported unchanged the way
-# mjlab imports the jog's sampler): UNICYCLE = drive and steer at the same time.
-# drive stick inside the deadband -> exactly zero twist, which the policy's idle stop keys off
-stick_deadband:  0.15
+# joystick -> twist: drive and steer at the same time (unicycle)
+stick_deadband:  0.15   # drive stick inside the deadband -> zero twist (idle)
 
-# trained gait grid, not tuning knobs (mjlab tasks/walk_unicycle/config/g1/env_cfgs.py, read off
-# the mj-nlp examples/g1_mimic_periodic walk_fwd / walk_bck / walk_turn_* grids). Each direction
-# is a FULL (vx, wz) box, so a curve exists at every speed and the sticks never compete (no XOR,
-# unlike the diff-drive walk). No vy is ever commanded.
-# HARDWARE CAP: the library and policy go to 0.90, but above ~0.6 the swing foot lands at or behind
-# the pelvis (toe-first gait catches early), the pelvis pitches forward at 1-3 deg/s and the robot
-# runs away (log 2026_09_27__21_13_40). 0.50-0.60 held pitch flat with 18 cm steps; 0.60-0.70 was
-# already marginal (8 swings: step ~8 cm, pitch +2 deg/swing). Sim is fine at 0.90.
+# trained gait grid (not tuning knobs)
 fwd_vx_range:   [ 0.50,  0.90]   # trained: [0.50, 0.90]
 bwd_vx_range:   [-0.80, -0.50]
-curve_wz_range: [-0.50,  0.50]   # body yaw rate while walking, left (+): each stick side maps onto its half
-# In-place pivot MAGNITUDE band (sign comes from the stick); commanded only when the drive stick
-# is parked. Unlike the jog there is NO gap: the pivots start at the arcs' 0.5, so a turn is
-# demonstrated at every rate from straight to the fastest pivot.
-pivot_wz_range: [ 0.50,  1.50]
+curve_wz_range: [-0.50,  0.50]   # yaw rate while moving, left (+)
+pivot_wz_range: [ 0.50,  1.50]   # in-place pivot |wz|, drive stick parked
 
-# mode_machine 11; == the policy's joint_stiffness / joint_damping metadata
+# PD gains per joint (mode_machine 11)
 Kp: [99.098, 99.098, 40.179, 99.098, 28.501, 28.501,
      99.098, 99.098, 40.179, 99.098, 28.501, 28.501,
      40.179, 28.501, 28.501,  # waist
@@ -49,9 +36,7 @@ Kd: [6.309, 6.309, 2.558, 6.309, 1.814, 1.814,
      0.907, 0.907, 0.907, 0.907, 0.907, 1.068, 1.068,
      0.907, 0.907, 0.907, 0.907, 0.907, 1.068, 1.068]
 
-# == the policy's default_joint_pos: the ALIGNED standing idle (mjlab trajectories/library/
-# walk_unicycle_library/qpos_idle.csv, left/right mirror-symmetric, waist zeroed), the zero-twist
-# stop clip bundled inside the policy. Base upright (identity quat), both feet at the same height.
+# home positions (== the policy's default_joint_pos)
 home_base_pos: [ 0.000000,  0.000000,  0.783030,  1.000000,  0.000000,  0.000000,  0.000000]
 home_joint_pos: [-0.128308,  0.104720,  0.183473,  0.261799, -0.119329, -0.043625,
                  -0.128308, -0.104720, -0.183473,  0.261799, -0.119329,  0.043625,
