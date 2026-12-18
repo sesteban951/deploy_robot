@@ -13,8 +13,8 @@ default_twist: [0.75, 0.0, 0.0]   # twist with no joystick (sim only; hardware s
 stick_deadband:  0.15   # drive stick inside the deadband -> zero twist (idle)
 
 # trained gait grid (not tuning knobs); forward arcs are the robust walk, which stops at 0.80
-# sim only so far: the regular walk was capped at 0.60 on hardware, re-derive the cap first
-fwd_vx_range:   [ 0.50,  0.80]   # trained: [0.50, 0.80]
+# hardware cap inherited from g1_29dof_walk_unicycle.yaml; untested on the robot, widen once it holds pitch
+fwd_vx_range:   [ 0.50,  0.60]   # trained: [0.50, 0.80]
 bwd_vx_range:   [-0.80, -0.50]
 curve_wz_range: [-0.50,  0.50]   # yaw rate while moving, left (+)
 pivot_wz_range: [ 0.50,  1.50]   # in-place pivot |wz|, drive stick parked
