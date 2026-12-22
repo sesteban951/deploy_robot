@@ -1,0 +1,5 @@
+motion,policies,valid_reps,pos_rmse_mean,pos_rmse_std,vel_rmse_mean,vel_rmse_std,ori_rmse_deg_mean,ori_rmse_deg_std,landed,success_rate,ci_low,ci_high
+ablation/kino_backflip.npz,5,75,nan,nan,nan,nan,nan,nan,0,0.0,0.0,0.04872554590470005
+ablation/srb_backflip.npz,5,75,nan,nan,nan,nan,nan,nan,0,0.0,0.0,0.04872554590470005
+ablation/srb_traj_backflip.npz,5,75,0.10700298246494391,0.006140240964902081,1.145959910346018,0.10681432328757552,5.415411398878884,0.6943856538784805,75,1.0,0.9512744540953,1.0
+ablation/traj_kino_backflip.npz,5,75,0.12071764733606516,0.005640277490604481,1.4349640883365937,0.15695021523962682,6.776464513453832,1.3067123811930372,75,1.0,0.9512744540953,1.0

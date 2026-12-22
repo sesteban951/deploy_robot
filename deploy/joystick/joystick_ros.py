@@ -13,7 +13,7 @@ import time
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Joy
-from std_msgs.msg import Float32MultiArray, String
+from std_msgs.msg import Bool, Float32MultiArray, String
 
 # directory imports
 import sys
@@ -50,6 +50,10 @@ class JoystickNode(Node):
         # ROS2 publishers
         self.command_pub = self.create_publisher(Float32MultiArray, 'deploy_robot/joystick', 10)
         self.fsm_pub = self.create_publisher(String, 'deploy_robot/fsm', 10)
+
+        # a controller may lock track -> control (the box lift, while it runs)
+        self.fsm_locked = False
+        self.create_subscription(Bool, 'deploy_robot/fsm_lock', self.fsm_lock_callback, 10)
 
         # create timer to publish commands at a fixed rate
         joystick_dt = 0.02
@@ -107,6 +111,9 @@ class JoystickNode(Node):
             self.is_connected = 1.0
 
 
+    def fsm_lock_callback(self, msg: Bool):
+        self.fsm_locked = msg.data
+
     # publish command based on the latest joystick message
     def publish_command(self):
 
@@ -121,7 +128,7 @@ class JoystickNode(Node):
         if self.is_connected == 0.0:
             self.sticks = [0.0, 0.0, 0.0, 0.0, 0.0]
             cmd_msg = Float32MultiArray()
-            cmd_msg.data = [0.0] * 10  # same width as a connected message
+            cmd_msg.data = [0.0] * 11  # same width as a connected message
             self.command_pub.publish(cmd_msg)
             return
 
@@ -129,7 +136,7 @@ class JoystickNode(Node):
         self.joystick_state = rosjoy_to_joystick_state(self.joy_msg)
 
         # step the finite state machine if applicable
-        fsm_state = self.fsm.step(self.joystick_state)
+        fsm_state = self.fsm.step(self.joystick_state, self.fsm_locked)
         fsm_msg = String()
         fsm_msg.data = fsm_state
         self.fsm_pub.publish(fsm_msg)
@@ -146,13 +153,14 @@ class JoystickNode(Node):
         U_DPAD = self.joystick_state.U_DPAD
         D_DPAD = self.joystick_state.D_DPAD
         Y = float(self.joystick_state.Y)
+        X = float(self.joystick_state.X)
 
-        # publish the command (RT last so the first 9 indices are unchanged for older readers):
-        #   [connected, LS_Y (vx), LS_X (vy), RS_X (wz), RS_Y, RB, U_DPAD, D_DPAD, Y, RT (0 released, 1 pressed)]
+        # publish the command (new fields appended so earlier indices are unchanged for older readers):
+        #   [connected, LS_Y (vx), LS_X (vy), RS_X (wz), RS_Y, RB, U_DPAD, D_DPAD, Y, RT (0 released, 1 pressed), X]
         cmd_msg = Float32MultiArray()
         cmd_msg.data = [self.is_connected,
                         LS_Y, LS_X, RS_X, RS_Y,
-                        RB, U_DPAD, D_DPAD, Y, RT]
+                        RB, U_DPAD, D_DPAD, Y, RT, X]
 
         self.command_pub.publish(cmd_msg)
 

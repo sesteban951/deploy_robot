@@ -41,7 +41,7 @@ TARGET_FSM_STATES = ("control", "track")
 ROBOT_DATASETS = {
     "g1": {
         "required": ["joint_state", "pelvis_imu", "torso_imu", "time"],
-        "optional": ["command", "joystick", "motor_temp", "robot_status", "dropout"],
+        "optional": ["command", "joystick", "motor_temp", "robot_status", "dropout", "mocap", "box_state"],
     },
     "go2": {
         "required": ["joint_state", "imu", "time"],
@@ -62,6 +62,8 @@ DATASET_TOPICS = {
     "joystick":    "deploy_robot/joystick",
     "robot_status": "deploy_robot/robot_status",
     "dropout":     "deploy_robot/dropout",
+    "mocap":       "deploy_robot/mocap",
+    "box_state":   "deploy_robot/box_state",
 }
 
 # datasets published and stored as float64 (Float64MultiArray); every other one is float32

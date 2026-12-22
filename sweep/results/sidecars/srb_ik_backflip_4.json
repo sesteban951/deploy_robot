@@ -1,0 +1,149 @@
+{
+  "policy": "srb_ik_backflip_4",
+  "config": "g1_29dof_mimic_sweep",
+  "motion_path": "ablation/srb_backflip.npz",
+  "num_frames": 219,
+  "fps": 50.0,
+  "control_dt": 0.02,
+  "motion_duration": 4.38,
+  "tilt_threshold": 40.0,
+  "land_hold": 3.0,
+  "reps": [
+    {
+      "rep": 0,
+      "gate_tilt_deg": 9.769782488408083,
+      "standing_ok": true,
+      "track_start_time": 0.4300000000000003,
+      "motion_end_time": 4.8100000000000005,
+      "land_hold": 3.0,
+      "end_tilt_deg": 73.61491057561909
+    },
+    {
+      "rep": 1,
+      "gate_tilt_deg": 23.242871929739273,
+      "standing_ok": true,
+      "track_start_time": 8.389999999999471,
+      "motion_end_time": 12.76999999999947,
+      "land_hold": 3.0,
+      "end_tilt_deg": 77.01998106242789
+    },
+    {
+      "rep": 2,
+      "gate_tilt_deg": 7.9578389593953,
+      "standing_ok": true,
+      "track_start_time": 16.350000000001817,
+      "motion_end_time": 20.730000000001816,
+      "land_hold": 3.0,
+      "end_tilt_deg": 65.33254442251113
+    },
+    {
+      "rep": 3,
+      "gate_tilt_deg": 4.081028524198626,
+      "standing_ok": true,
+      "track_start_time": 24.349999999997383,
+      "motion_end_time": 28.729999999997382,
+      "land_hold": 3.0,
+      "end_tilt_deg": 71.78119366691918
+    },
+    {
+      "rep": 4,
+      "gate_tilt_deg": 5.250509902065727,
+      "standing_ok": true,
+      "track_start_time": 32.30999999999352,
+      "motion_end_time": 36.689999999993525,
+      "land_hold": 3.0,
+      "end_tilt_deg": 69.0940539192453
+    },
+    {
+      "rep": 5,
+      "gate_tilt_deg": 9.112861255098075,
+      "standing_ok": true,
+      "track_start_time": 40.2300000000032,
+      "motion_end_time": 44.610000000003204,
+      "land_hold": 3.0,
+      "end_tilt_deg": 84.96349124333358
+    },
+    {
+      "rep": 6,
+      "gate_tilt_deg": 6.993242453206996,
+      "standing_ok": true,
+      "track_start_time": 48.15000000001288,
+      "motion_end_time": 52.53000000001288,
+      "land_hold": 3.0,
+      "end_tilt_deg": 87.63365626852702
+    },
+    {
+      "rep": 7,
+      "gate_tilt_deg": 17.867321537149436,
+      "standing_ok": true,
+      "track_start_time": 56.07000000002256,
+      "motion_end_time": 60.45000000002256,
+      "land_hold": 3.0,
+      "end_tilt_deg": 91.73188953526127
+    },
+    {
+      "rep": 8,
+      "gate_tilt_deg": 4.205055428371996,
+      "standing_ok": true,
+      "track_start_time": 63.99000000003224,
+      "motion_end_time": 68.37000000003223,
+      "land_hold": 3.0,
+      "end_tilt_deg": 68.12754993109176
+    },
+    {
+      "rep": 9,
+      "gate_tilt_deg": 10.99293000984351,
+      "standing_ok": true,
+      "track_start_time": 71.99000000001362,
+      "motion_end_time": 76.37000000001362,
+      "land_hold": 3.0,
+      "end_tilt_deg": 86.15130567929927
+    },
+    {
+      "rep": 10,
+      "gate_tilt_deg": 5.717817837042496,
+      "standing_ok": true,
+      "track_start_time": 79.98999999999498,
+      "motion_end_time": 84.36999999999497,
+      "land_hold": 3.0,
+      "end_tilt_deg": 91.78163373413092
+    },
+    {
+      "rep": 11,
+      "gate_tilt_deg": 4.257618054105288,
+      "standing_ok": true,
+      "track_start_time": 87.98999999997633,
+      "motion_end_time": 92.36999999997633,
+      "land_hold": 3.0,
+      "end_tilt_deg": 87.8333227162159
+    },
+    {
+      "rep": 12,
+      "gate_tilt_deg": 16.995301290027644,
+      "standing_ok": true,
+      "track_start_time": 95.98999999995769,
+      "motion_end_time": 100.36999999995768,
+      "land_hold": 3.0,
+      "end_tilt_deg": 73.11873542137376
+    },
+    {
+      "rep": 13,
+      "gate_tilt_deg": 7.89292892502817,
+      "standing_ok": true,
+      "track_start_time": 103.98999999993904,
+      "motion_end_time": 108.36999999993904,
+      "land_hold": 3.0,
+      "end_tilt_deg": 91.80910106416081
+    },
+    {
+      "rep": 14,
+      "gate_tilt_deg": 3.4281660364272173,
+      "standing_ok": true,
+      "track_start_time": 111.9899999999204,
+      "motion_end_time": 116.3699999999204,
+      "land_hold": 3.0,
+      "end_tilt_deg": 70.21076758564703
+    }
+  ],
+  "complete": true
+}

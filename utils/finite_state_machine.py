@@ -56,13 +56,17 @@ class FiniteStateMachine:
         self.state = "init"
 
     # check that the joystick buttons are valid and transition if needed
-    def step(self, joystick_state: JoystickState) -> str:
+    def step(self, joystick_state: JoystickState, locked: bool = False) -> str:
 
         # check each chord in priority order (LB+RB -> A -> LMB -> RMB)
         for buttons, target in BUTTON_STATE_MAP.items():
 
             # check if every button of the chord is pressed
             if all(getattr(joystick_state, b) for b in buttons):
+
+                # the box lift locks track -> control while it runs
+                if locked and self.state == "track" and target == "control":
+                    break
 
                 # only transition if the target state is reachable
                 if target in TRANSITIONS[self.state]:

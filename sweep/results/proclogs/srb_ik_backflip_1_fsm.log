@@ -1,0 +1,110 @@
+/home/jason/humanoid_ws/deploy_robot/sweep/fsm_driver.py:73: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  self.fps = float(motion["fps"])
+FSM driver: policy=srb_ik_backflip_1 reps=15 motion_duration=4.38s (219 frames @ 50.0 fps)
+FSM: init -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 0 gate tilt=7.0deg -> OK
+FSM: control -> track
+FSM driver: rep 0 track started at sim_time=0.444
+FSM driver: rep 0 end-of-settle torso tilt=77.8deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 1 gate tilt=5.4deg -> OK
+FSM: control -> track
+FSM driver: rep 1 track started at sim_time=8.404
+FSM driver: rep 1 end-of-settle torso tilt=74.3deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 2 gate tilt=8.3deg -> OK
+FSM: control -> track
+FSM driver: rep 2 track started at sim_time=16.364
+FSM driver: rep 2 end-of-settle torso tilt=76.1deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 3 gate tilt=4.4deg -> OK
+FSM: control -> track
+FSM driver: rep 3 track started at sim_time=24.364
+FSM driver: rep 3 end-of-settle torso tilt=79.3deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 4 gate tilt=6.9deg -> OK
+FSM: control -> track
+FSM driver: rep 4 track started at sim_time=32.324
+FSM driver: rep 4 end-of-settle torso tilt=72.1deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 5 gate tilt=3.4deg -> OK
+FSM: control -> track
+FSM driver: rep 5 track started at sim_time=40.244
+FSM driver: rep 5 end-of-settle torso tilt=72.2deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 6 gate tilt=6.8deg -> OK
+FSM: control -> track
+FSM driver: rep 6 track started at sim_time=48.164
+FSM driver: rep 6 end-of-settle torso tilt=74.0deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 7 gate tilt=6.9deg -> OK
+FSM: control -> track
+FSM driver: rep 7 track started at sim_time=56.084
+FSM driver: rep 7 end-of-settle torso tilt=88.8deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 8 gate tilt=6.5deg -> OK
+FSM: control -> track
+FSM driver: rep 8 track started at sim_time=64.004
+FSM driver: rep 8 end-of-settle torso tilt=77.0deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 9 gate tilt=6.0deg -> OK
+FSM: control -> track
+FSM driver: rep 9 track started at sim_time=72.004
+FSM driver: rep 9 end-of-settle torso tilt=73.0deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 10 gate tilt=7.2deg -> OK
+FSM: control -> track
+FSM driver: rep 10 track started at sim_time=80.004
+FSM driver: rep 10 end-of-settle torso tilt=87.6deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 11 gate tilt=8.4deg -> OK
+FSM: control -> track
+FSM driver: rep 11 track started at sim_time=88.004
+FSM driver: rep 11 end-of-settle torso tilt=85.3deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 12 gate tilt=5.8deg -> OK
+FSM: control -> track
+FSM driver: rep 12 track started at sim_time=96.004
+FSM driver: rep 12 end-of-settle torso tilt=74.2deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 13 gate tilt=5.7deg -> OK
+FSM: control -> track
+FSM driver: rep 13 track started at sim_time=104.004
+FSM driver: rep 13 end-of-settle torso tilt=88.2deg
+FSM: track -> damp
+FSM: damp -> home
+FSM: home -> control
+FSM driver: rep 14 gate tilt=5.7deg -> OK
+FSM: control -> track
+FSM driver: rep 14 track started at sim_time=112.004
+FSM driver: rep 14 end-of-settle torso tilt=76.5deg
+FSM driver: done, 15 reps (15 standing). Wrote /home/jason/humanoid_ws/deploy_robot/sweep/results/sidecars/srb_ik_backflip_1.json
+FSM driver shutdown complete.
