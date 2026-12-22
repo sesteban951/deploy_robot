@@ -1,14 +1,14 @@
 xml_path: "g1/g1_29dof_mode11_box_scene.xml"   # sim scene: plates, the S2 stool and box; hardware.py takes its joint limits
 fk_xml_path: "g1/g1_29dof_mode11.xml"          # FK for the box observation (pelvis frame)
-policy_path: "s2b_cvar_s42.onnx"                # mjlab G1-Tracking-S2Box-DR s2b_cvar_s42 model_5000 (s2_combo_m5)
+policy_path: "s2b_cvar_runhome_ft_s42.onnx"     # mjlab G1-Tracking-S2Box-DR s2b_cvar_runhome_ft model_6500 (s2_combo_m5 from the running home)
 
 # 'home' (hardware.py) ramps to the clip's first frame, 'control' stands there, 'track': X lifts, Y releases at the hold
 home_pos_duration: 3.0    # [sec] (hardware.py requires >= 3.0)
 
 # OptiTrack Motive (NatNet multicast, Z up); rigid body names as defined in Motive
-mocap_server: "192.168.1.15"
-mocap_pelvis_body: "g1_pelvis"   # SET: the pelvis rigid body's name
-mocap_box_body: "box"            # SET: the box rigid body's name
+mocap_server: "192.168.7.128"
+mocap_pelvis_body: "g1_pelvis_new"   # streaming ID 31
+mocap_box_body: "box"                # streaming ID 32
 mocap_timeout: 0.1               # [sec] an older pose counts as lost
 
 # link frame in its rigid body's frame: [x, y, z (m), qw, qx, qy, qz]; CALIBRATE both
@@ -30,11 +30,11 @@ Kd: [6.309, 6.309, 2.558, 6.309, 1.814, 1.814,
      0.907, 0.907, 0.907, 0.907, 0.907, 1.068, 1.068]
 
 # home positions (== the clip's first frame, where the policy starts; the control node asserts it)
-home_base_pos: [0.0, 0.0, 0.78, 1.0, 0.0, 0.0, 0.0]
-home_joint_pos: [0.0280, 0.0422, 0.0481, 0.1806, -0.1700, -0.0294,
-                 0.0834, -0.0960, -0.2625, 0.1428, -0.1879, 0.0756,
-                 -0.0110, 0.0001, 0.1337,
-                 -0.1021, 0.2442, -0.9115, 1.1526, 0.0739, -0.0351, 0.0489,
-                 -0.0983, -0.2316, 0.8695, 1.1090, -0.0111, 0.0105, -0.0878]
+home_base_pos: [-0.0591, 0.0021, 0.7791, 0.9994, 0.0, 0.0, -0.0343]
+home_joint_pos: [-0.128308,  0.104720,  0.183473,  0.261799, -0.119329, -0.043625,
+                 -0.128308, -0.104720, -0.183473,  0.261799, -0.119329,  0.043625,
+                  0.000000,  0.000000,  0.000000,
+                  0.000000,  0.329693, -0.739561,  1.073719, -0.032064, -0.003842,  0.053243,
+                  0.000000, -0.329693,  0.739561,  1.073719,  0.032064, -0.003842, -0.053243]
 
 control_dt: 0.02

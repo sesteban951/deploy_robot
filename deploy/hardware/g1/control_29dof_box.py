@@ -36,6 +36,8 @@ PRINT_DT = 1.0          # [sec] status line period
 class BoxControlNode(Node):
     """'control' and 'track' both stand; in 'track' X runs the clip and holds its last frame, Y stands up again; track -> control is locked from X until Y and the stand-up."""
 
+    core_class = BoxLift  # control_29dof_box_dry.py swaps in a virtual box
+
     def __init__(self, config_name: str, time_topic: str = 'deploy_robot/fsm_time', mocap_topic: bool = False):
 
         super().__init__('control_node')
@@ -46,8 +48,8 @@ class BoxControlNode(Node):
             self.config = yaml.safe_load(f)
         c = self.config
         self.ctrl_dt = float(c["control_dt"])
-        self.core = BoxLift(ROOT_DIR + "/policy/g1/" + c["policy_path"], ROOT_DIR + "/models/" + c["fk_xml_path"],
-                            c.get("mocap_pelvis_offset"), c.get("mocap_box_offset"), self.ctrl_dt)
+        self.core = self.core_class(ROOT_DIR + "/policy/g1/" + c["policy_path"], ROOT_DIR + "/models/" + c["fk_xml_path"],
+                                    c.get("mocap_pelvis_offset"), c.get("mocap_box_offset"), self.ctrl_dt)
         self.Kp = np.array(c["Kp"], dtype=np.float32)
         self.Kd = np.array(c["Kd"], dtype=np.float32)
         assert np.allclose(self.Kp, self.core.kp, atol=2e-3) and np.allclose(self.Kd, self.core.kd, atol=2e-3), \
